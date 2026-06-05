@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Políticas para as Mulheres — Minas Gerais</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f1f5f9;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ── LAYOUT ─────────────────────────────────────── */
+    #app { display: flex; flex-direction: column; height: 100vh; }
+
+    header {
+      background: #fff;
+      color: #1e293b;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 1100;
+      box-shadow: 0 1px 4px rgba(0,0,0,.1);
+      flex-shrink: 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 12px; }
+
+    .header-icon {
+      width: 34px; height: 34px;
+      background: #7c3aed;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    header h1 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1e293b;
+      letter-spacing: -.01em;
+    }
+
+    header .subtitle {
+      font-size: .73rem;
+      color: #64748b;
+      margin-top: 1px;
+    }
+
+    #toggle-sidebar {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: .8rem;
+      display: flex; align-items: center; gap: 6px;
+      white-space: nowrap;
+      transition: background .15s;
+    }
+    #toggle-sidebar:hover { background: #e2e8f0; }
+
+    #content { display: flex; flex: 1; overflow: hidden; }
+
+    /* ── SIDEBAR ──────────────────────────────────────── */
+    #sidebar {
+      width: 285px;
+      min-width: 285px;
+      background: #fff;
+      overflow-y: auto;
+      overflow-x: hidden;
+      transition: width .25s ease, min-width .25s ease;
+      border-right: 1px solid #e2e8f0;
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
+    }
+
+    #sidebar.collapsed { width: 0; min-width: 0; overflow: hidden; }
+
+    .section {
+      padding: 16px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .section-title {
+      font-size: .68rem;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      color: #94a3b8;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    /* ── STAT BOX ─────────────────────────────────────── */
+    .stat-box {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #7c3aed;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: .75rem;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    .stat-sub {
+      font-size: .7rem;
+      color: #94a3b8;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    /* ── FILTER CHIPS ─────────────────────────────────── */
+    .filter-chip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 10px;
+      margin-bottom: 3px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: background .15s, border-color .15s;
+      user-select: none;
+    }
+
+    .filter-chip:hover { background: #f8fafc; }
+
+    .filter-chip.active {
+      background: #faf5ff;
+      border-color: var(--chip-color);
+    }
+
+    .chip-dot {
+      width: 11px; height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--chip-color);
+    }
+
+    .chip-label {
+      font-size: .8rem;
+      color: #334155;
+      flex: 1;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chip-count {
+      font-size: .75rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 20px;
+      background: #f1f5f9;
+      color: #64748b;
+      flex-shrink: 0;
+      transition: background .15s, color .15s;
+    }
+
+    .filter-chip.active .chip-count {
+      background: var(--chip-color);
+      color: #fff;
+    }
+
+    #reset-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #64748b;
+      border-radius: 8px;
+      font-size: .78rem;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    #reset-btn:hover { background: #f1f5f9; }
+
+    /* ── SCALE LEGEND ─────────────────────────────────── */
+    .scale-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 7px;
+    }
+
+    .scale-circle {
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .scale-text { font-size: .78rem; color: #64748b; }
+
+    /* ── MAP ──────────────────────────────────────────── */
+    #map { flex: 1; }
+
+    /* ── POPUP STYLES ─────────────────────────────────── */
+    .leaflet-popup-content { margin: 12px 14px; }
+
+    .popup-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 3px;
+    }
+
+    .popup-total {
+      font-size: .72rem;
+      color: #94a3b8;
+      margin-bottom: 10px;
+    }
+
+    .popup-service-list { list-style: none; }
+
+    .popup-service-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 3px 0;
+      font-size: .78rem;
+      color: #334155;
+    }
+
+    .popup-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── MOBILE ───────────────────────────────────────── */
+    @media (max-width: 640px) {
+      #sidebar {
+        position: absolute;
+        top: 0; left: 0; bottom: 0;
+        z-index: 1050;
+        box-shadow: 4px 0 16px rgba(0,0,0,.15);
+      }
+    }
+  </style>
+</head>
+<body>
+<div id="app">
+
+  <header>
+    <div class="header-left">
+      <div class="header-icon">♀</div>
+      <div>
+        <h1>Políticas para as Mulheres — Minas Gerais</h1>
+        <div class="subtitle">Mapeamento de equipamentos e organismos municipais</div>
+      </div>
+    </div>
+    <button id="toggle-sidebar" title="Mostrar/ocultar painel">
+      <span id="toggle-icon">◀</span> Painel
+    </button>
+  </header>
+
+  <div id="content">
+    <div id="sidebar">
+
+      <div class="section">
+        <div class="stat-box">
+          <div class="stat-number" id="count-display">82</div>
+          <div class="stat-label">municípios mapeados</div>
+          <div class="stat-sub" id="filter-label">com ao menos 1 serviço identificado nos PDFs</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Filtrar por serviço</div>
+        <div id="filters"></div>
+        <button id="reset-btn">✕ &nbsp;Limpar filtro</button>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Escala — qtd. de serviços</div>
+        <div id="scale-legend"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Como usar</div>
+        <div style="font-size:.75rem; color:#7c5cbf; line-height:1.6;">
+          Clique em um <strong style="color:#9b7cc8">serviço</strong> no painel acima para destacar apenas os municípios que o possuem.<br><br>
+          Clique em um <strong style="color:#9b7cc8">marcador</strong> no mapa para ver os detalhes do município.
+        </div>
+      </div>
+
+    </div>
+
+    <div id="map"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// ── DADOS EMBUTIDOS ──────────────────────────────────────────────────────────
+const DATA = {"legenda":{"opm":"OPM (Organismo de Políticas para as Mulheres)","fundo":"Fundo / Recurso","conselho":"Conselho Municipal","plano":"Plano Municipal","procuradoria":"Procuradoria da Mulher","cram":"CREAM / CRAM","casa_apoio":"Casa de Apoio","deam":"DEAM"},"municipios":[{"nome":"Alfenas","lat":-21.4286,"lng":-45.9486,"servicos":{"opm":true,"fundo":true,"conselho":false,"plano":true,"procuradoria":false,"cram":true,"casa_apoio":true,"deam":true},"total":6},{"nome":"Almenara","lat":-16.1841,"lng":-40.6913,"servicos":{"opm":true,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":true,"deam":true},"total":4},{"nome":"Além Paraíba","lat":-21.8804,"lng":-42.7093,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":true},"total":2},{"nome":"Andradas","lat":-22.0666,"lng":-46.5705,"servicos":{"opm":false,"fundo":true,"conselho":false,"plano":true,"procuradoria":false,"cram":false,"casa_apoio":true,"deam":true},"total":4},{"nome":"Araguari","lat":-18.6461,"lng":-48.1858,"servicos":{"opm":true,"fundo":true,"conselho":true,"plano":false,"procuradoria":true,"cram":true,"casa_apoio":false,"deam":true},"total":6},{"nome":"Araxá","lat":-19.5928,"lng":-46.9439,"servicos":{"opm":true,"fundo":true,"conselho":true,"plano":false,"procuradoria":true,"cram":true,"casa_apoio":false,"deam":true},"total":6},{"nome":"Areado","lat":-21.3583,"lng":-46.1386,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":true},"total":1},{"nome":"Argirita","lat":-21.5158,"lng":-42.9706,"servicos":{"opm":true,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":2},{"nome":"Arinos","lat":-15.9161,"lng":-46.1056,"servicos":{"opm":false,"fundo":true,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":2},{"nome":"Bambuí","lat":-20.0156,"lng":-45.9786,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Bandeira","lat":-15.8522,"lng":-40.5672,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Barbacena","lat":-21.2267,"lng":-43.7736,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":true,"casa_apoio":true,"deam":true},"total":4},{"nome":"Barão de Cocais","lat":-19.9425,"lng":-43.4875,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Belo Horizonte","lat":-19.9208,"lng":-43.9378,"servicos":{"opm":true,"fundo":true,"conselho":true,"plano":true,"procuradoria":true,"cram":true,"casa_apoio":true,"deam":true},"total":8},{"nome":"Boa Esperança","lat":-21.0958,"lng":-45.5644,"servicos":{"opm":true,"fundo":true,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":3},{"nome":"Bom Despacho","lat":-19.7283,"lng":-45.2536,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":true},"total":1},{"nome":"Bom Sucesso","lat":-21.0328,"lng":-45.5844,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Brasília de Minas","lat":-16.2064,"lng":-44.4264,"servicos":{"opm":false,"fundo":true,"conselho":true,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":true},"total":4},{"nome":"Brumadinho","lat":-20.1583,"lng":-44.2006,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":2},{"nome":"Bueno Brandão","lat":-22.4358,"lng":-46.3533,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Buritizeiro","lat":-17.3594,"lng":-44.9619,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Cabeceira Grande","lat":-16.3058,"lng":-47.0756,"servicos":{"opm":true,"fundo":true,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":3},{"nome":"Cachoeira de Minas","lat":-22.3569,"lng":-46.1228,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":true,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Cachoeira de Pajeú","lat":-15.5961,"lng":-41.9822,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Caeté","lat":-19.8869,"lng":-43.6686,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":true,"deam":false},"total":2},{"nome":"Cambuí","lat":-22.6186,"lng":-46.0528,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Campo Belo","lat":-20.8978,"lng":-45.275,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":true},"total":3},{"nome":"Campo Florido","lat":-19.7739,"lng":-48.5703,"servicos":{"opm":false,"fundo":true,"conselho":true,"plano":true,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":4},{"nome":"Capitão Enéas","lat":-16.3122,"lng":-43.7208,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Carangola","lat":-20.7331,"lng":-42.0267,"servicos":{"opm":false,"fundo":true,"conselho":true,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":3},{"nome":"Caratinga","lat":-19.7839,"lng":-42.1408,"servicos":{"opm":false,"fundo":true,"conselho":true,"plano":true,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":true},"total":5},{"nome":"Carmo da Mata","lat":-20.5536,"lng":-45.1344,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Carmo de Cachoeira","lat":-21.4906,"lng":-45.2247,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":false,"cram":true,"casa_apoio":false,"deam":false},"total":1},{"nome":"Carmo do Paranaíba","lat":-18.9933,"lng":-46.3211,"servicos":{"opm":false,"fundo":true,"conselho":true,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":3},{"nome":"Centralina","lat":-18.5842,"lng":-49.1986,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Cláudio","lat":-20.4431,"lng":-44.7636,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Conceição do Mato Dentro","lat":-19.0261,"lng":-43.4339,"servicos":{"opm":true,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":2},{"nome":"Conceição do Rio Verde","lat":-21.8897,"lng":-45.0569,"servicos":{"opm":false,"fundo":true,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":2},{"nome":"Congonhas","lat":-20.4997,"lng":-43.8503,"servicos":{"opm":false,"fundo":true,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":2},{"nome":"Conselheiro Lafaiete","lat":-20.6597,"lng":-43.7886,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":true,"cram":true,"casa_apoio":false,"deam":false},"total":3},{"nome":"Contagem","lat":-19.9403,"lng":-44.0619,"servicos":{"opm":true,"fundo":false,"conselho":true,"plano":true,"procuradoria":false,"cram":true,"casa_apoio":false,"deam":true},"total":5},{"nome":"Coromandel","lat":-18.4733,"lng":-47.205,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Cruzília","lat":-22.125,"lng":-44.8239,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Curvelo","lat":-18.7553,"lng":-44.4311,"servicos":{"opm":false,"fundo":true,"conselho":true,"plano":true,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":3},{"nome":"Cássia","lat":-20.5822,"lng":-46.9186,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Diamantina","lat":-18.2428,"lng":-43.6,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Divinópolis","lat":-20.1394,"lng":-44.8819,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":2},{"nome":"Esmeraldas","lat":-19.7608,"lng":-44.3133,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":2},{"nome":"Extrema","lat":-22.8558,"lng":-46.3189,"servicos":{"opm":true,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":true,"deam":false},"total":3},{"nome":"Formiga","lat":-20.4619,"lng":-45.4272,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":true,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":true},"total":2},{"nome":"Frutal","lat":-20.0228,"lng":-48.9336,"servicos":{"opm":false,"fundo":true,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":true},"total":3},{"nome":"Goianá","lat":-21.3697,"lng":-43.4833,"servicos":{"opm":false,"fundo":true,"conselho":true,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":3},{"nome":"Guanhães","lat":-18.7742,"lng":-42.9326,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Guapé","lat":-20.7711,"lng":-45.9171,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Guaxupé","lat":-21.3069,"lng":-46.7106,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":true},"total":1},{"nome":"Ibirité","lat":-20.0236,"lng":-44.0578,"servicos":{"opm":false,"fundo":true,"conselho":true,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":true,"deam":true},"total":5},{"nome":"Igaratinga","lat":-20.0728,"lng":-44.75,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Ipatinga","lat":-19.4682,"lng":-42.5361,"servicos":{"opm":true,"fundo":false,"conselho":true,"plano":true,"procuradoria":true,"cram":true,"casa_apoio":false,"deam":true},"total":6},{"nome":"Iraí de Minas","lat":-18.9847,"lng":-47.4644,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":false,"cram":true,"casa_apoio":false,"deam":false},"total":1},{"nome":"Itabira","lat":-19.6189,"lng":-43.2244,"servicos":{"opm":true,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":true,"casa_apoio":false,"deam":true},"total":4},{"nome":"Itabirito","lat":-20.2519,"lng":-43.8019,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":true,"casa_apoio":false,"deam":false},"total":2},{"nome":"Itaguara","lat":-20.3956,"lng":-44.4928,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Itajubá","lat":-22.4272,"lng":-45.4528,"servicos":{"opm":true,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":true,"casa_apoio":true,"deam":true},"total":5},{"nome":"Itambacuri","lat":-17.9464,"lng":-41.6731,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":2},{"nome":"Itapagipe","lat":-19.7639,"lng":-49.3669,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Itapecerica","lat":-20.4764,"lng":-45.1297,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Itatiaiuçu","lat":-20.1669,"lng":-44.4169,"servicos":{"opm":false,"fundo":true,"conselho":true,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":3},{"nome":"Itaú de Minas","lat":-20.7414,"lng":-46.7528,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Itaúna","lat":-20.0775,"lng":-44.5742,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":true,"cram":true,"casa_apoio":false,"deam":true},"total":4},{"nome":"Ituiutaba","lat":-18.9711,"lng":-49.4656,"servicos":{"opm":false,"fundo":true,"conselho":true,"plano":false,"procuradoria":true,"cram":true,"casa_apoio":false,"deam":true},"total":5},{"nome":"Jaboticatubas","lat":-19.5128,"lng":-43.745,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Janaúba","lat":-15.8025,"lng":-43.3086,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Jesuânia","lat":-21.94,"lng":-45.3183,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":false,"cram":true,"casa_apoio":false,"deam":false},"total":1},{"nome":"Joaquim Felício","lat":-17.7539,"lng":-44.17,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"João Monlevade","lat":-19.8122,"lng":-43.1747,"servicos":{"opm":true,"fundo":false,"conselho":true,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":3},{"nome":"Juiz de Fora","lat":-21.7642,"lng":-43.3503,"servicos":{"opm":true,"fundo":false,"conselho":true,"plano":false,"procuradoria":true,"cram":true,"casa_apoio":true,"deam":true},"total":6},{"nome":"Lagamar","lat":-18.1606,"lng":-46.6231,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Lagoa Santa","lat":-19.6292,"lng":-43.8897,"servicos":{"opm":true,"fundo":false,"conselho":true,"plano":false,"procuradoria":true,"cram":true,"casa_apoio":false,"deam":false},"total":4},{"nome":"Lamim","lat":-20.7003,"lng":-43.6175,"servicos":{"opm":true,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":2},{"nome":"Lavras","lat":-21.2439,"lng":-44.9997,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":true,"casa_apoio":false,"deam":false},"total":2},{"nome":"Manhuaçu","lat":-20.2583,"lng":-42.0275,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":2},{"nome":"Maravilhas","lat":-16.4503,"lng":-44.2483,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":true,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Maria da Fé","lat":-22.3047,"lng":-45.3697,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Mariana","lat":-20.3786,"lng":-43.415,"servicos":{"opm":false,"fundo":true,"conselho":false,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":true,"deam":true},"total":3},{"nome":"Materlândia","lat":-18.4581,"lng":-43.3486,"servicos":{"opm":false,"fundo":true,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":2},{"nome":"Matozinhos","lat":-19.5536,"lng":-44.0856,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Minas Novas","lat":-17.2261,"lng":-42.5711,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Monte Alegre de Minas","lat":-18.8733,"lng":-48.8828,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":2},{"nome":"Monte Azul","lat":-15.1572,"lng":-42.8742,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":true,"deam":false},"total":1},{"nome":"Monte Carmelo","lat":-18.7272,"lng":-47.5011,"servicos":{"opm":true,"fundo":false,"conselho":true,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":3},{"nome":"Monte Sião","lat":-22.4333,"lng":-46.5753,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Montes Claros","lat":-16.7283,"lng":-43.8647,"servicos":{"opm":true,"fundo":false,"conselho":true,"plano":false,"procuradoria":true,"cram":true,"casa_apoio":true,"deam":true},"total":6},{"nome":"Muriaé","lat":-21.1303,"lng":-42.3669,"servicos":{"opm":false,"fundo":true,"conselho":true,"plano":false,"procuradoria":true,"cram":true,"casa_apoio":true,"deam":true},"total":6},{"nome":"Muzambinho","lat":-21.3619,"lng":-46.5222,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Nanuque","lat":-17.8447,"lng":-40.3539,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":2},{"nome":"Nepomuceno","lat":-21.2336,"lng":-45.2378,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Nova Lima","lat":-19.9853,"lng":-43.85,"servicos":{"opm":true,"fundo":true,"conselho":true,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":true},"total":5},{"nome":"Nova Porteirinha","lat":-15.7944,"lng":-43.2972,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Nova Serrana","lat":-19.8728,"lng":-44.9792,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":true},"total":2},{"nome":"Novo Oriente de Minas","lat":-18.155,"lng":-41.2819,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Oliveira","lat":-20.6947,"lng":-44.8286,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Ouro Branco","lat":-20.5197,"lng":-43.6969,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":2},{"nome":"Ouro Preto","lat":-20.3856,"lng":-43.505,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":true},"total":2},{"nome":"Paracatu","lat":-17.2225,"lng":-46.8706,"servicos":{"opm":true,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":true,"casa_apoio":false,"deam":true},"total":4},{"nome":"Pará de Minas","lat":-19.8614,"lng":-44.6053,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Passa Quatro","lat":-22.3844,"lng":-45.1728,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":false,"cram":true,"casa_apoio":false,"deam":false},"total":1},{"nome":"Passos","lat":-20.7186,"lng":-46.6097,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":true,"cram":true,"casa_apoio":false,"deam":true},"total":4},{"nome":"Patos de Minas","lat":-18.5786,"lng":-46.5128,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":true,"casa_apoio":true,"deam":true},"total":4},{"nome":"Patrocínio","lat":-18.9481,"lng":-46.9928,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":true},"total":3},{"nome":"Paula Cândido","lat":-20.8556,"lng":-42.9061,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Pedra Azul","lat":-16.0064,"lng":-41.2881,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Pedralva","lat":-22.2353,"lng":-45.4983,"servicos":{"opm":false,"fundo":true,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":2},{"nome":"Pedro Leopoldo","lat":-19.6178,"lng":-44.0447,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Pirapora","lat":-17.3444,"lng":-44.9411,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":true,"procuradoria":false,"cram":true,"casa_apoio":false,"deam":true},"total":4},{"nome":"Piraúba","lat":-21.3492,"lng":-43.0247,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Pouso Alegre","lat":-22.2297,"lng":-45.9344,"servicos":{"opm":false,"fundo":true,"conselho":true,"plano":true,"procuradoria":true,"cram":true,"casa_apoio":false,"deam":false},"total":5},{"nome":"Poços de Caldas","lat":-21.7869,"lng":-46.5617,"servicos":{"opm":true,"fundo":true,"conselho":true,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":true},"total":5},{"nome":"Queluzito","lat":-20.9394,"lng":-43.9628,"servicos":{"opm":true,"fundo":false,"conselho":true,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":3},{"nome":"Resende Costa","lat":-20.9239,"lng":-44.2397,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Ribeirão Vermelho","lat":-21.1919,"lng":-44.9186,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":true,"casa_apoio":false,"deam":false},"total":2},{"nome":"Ribeirão das Neves","lat":-19.7647,"lng":-44.0825,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":true,"deam":false},"total":2},{"nome":"Rio Acima","lat":-20.0878,"lng":-43.795,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Rio Pardo de Minas","lat":-15.6208,"lng":-42.5447,"servicos":{"opm":false,"fundo":true,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":2},{"nome":"Rochedo de Minas","lat":-21.6233,"lng":-43.1617,"servicos":{"opm":false,"fundo":false,"conselho":false,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Rubim","lat":-16.3672,"lng":-40.5547,"servicos":{"opm":false,"fundo":true,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":2},{"nome":"Sabará","lat":-19.8864,"lng":-43.8011,"servicos":{"opm":true,"fundo":true,"conselho":true,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":true},"total":5},{"nome":"Sacramento","lat":-19.8581,"lng":-47.4408,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Salinas","lat":-16.1669,"lng":-42.2994,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Santa Bárbara","lat":-19.9653,"lng":-43.4131,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Santa Luzia","lat":-19.7714,"lng":-43.8553,"servicos":{"opm":true,"fundo":false,"conselho":true,"plano":false,"procuradoria":true,"cram":true,"casa_apoio":true,"deam":true},"total":6},{"nome":"Santa Rita de Caldas","lat":-22.0186,"lng":-46.3372,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":2},{"nome":"Santa Rita do Sapucaí","lat":-22.2525,"lng":-45.7025,"servicos":{"opm":false,"fundo":true,"conselho":true,"plano":false,"procuradoria":true,"cram":false,"casa_apoio":false,"deam":false},"total":3},{"nome":"Santa Vitória","lat":-19.3069,"lng":-50.1183,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Santana do Jacaré","lat":-21.0728,"lng":-45.1481,"servicos":{"opm":false,"fundo":true,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":2},{"nome":"Santana do Paraíso","lat":-19.3489,"lng":-42.5475,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Santo Antônio do Jacinto","lat":-15.9661,"lng":-40.1758,"servicos":{"opm":false,"fundo":false,"conselho":true,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1},{"nome":"Sete Lagoas","lat":-19.4631,"lng":-44.2461,"servicos":{"opm":true,"fundo":false,"conselho":false,"plano":false,"procuradoria":false,"cram":false,"casa_apoio":false,"deam":false},"total":1}]};
+
+// ── CONFIG DE SERVIÇOS ───────────────────────────────────────────────────────
+const SERVICES = [
+  { key: 'conselho',     label: 'Conselho Municipal',         color: '#3b82f6' },
+  { key: 'procuradoria', label: 'Procuradoria da Mulher',     color: '#ec4899' },
+  { key: 'deam',         label: 'DEAM',                       color: '#22c55e' },
+  { key: 'cram',         label: 'CREAM / CRAM',               color: '#f97316' },
+  { key: 'opm',          label: 'OPM',                        color: '#a855f7' },
+  { key: 'fundo',        label: 'Fundo / Recurso',            color: '#eab308' },
+  { key: 'casa_apoio',   label: 'Casa de Apoio',              color: '#ef4444' },
+  { key: 'plano',        label: 'Plano Municipal',            color: '#14b8a6' },
+];
+
+// ── PALETA GRADIENTE (1–6 serviços) ─────────────────────────────────────────
+const GRADIENT = ['#ddd6fe','#a78bfa','#7c3aed','#6d28d9','#5b21b6','#4c1d95'];
+
+function totalColor(n) {
+  return GRADIENT[Math.min(n - 1, GRADIENT.length - 1)];
+}
+
+function markerRadius(total) {
+  return 5 + total * 2.8;
+}
+
+// ── MAPA ─────────────────────────────────────────────────────────────────────
+const map = L.map('map', {
+  center: [-18.5, -44.5],
+  zoom: 7,
+  zoomControl: true,
+  attributionControl: true,
+});
+
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  maxZoom: 19
+}).addTo(map);
+
+// ── MARCADORES ───────────────────────────────────────────────────────────────
+let activeFilter = null;
+const markers = [];
+
+DATA.municipios.forEach(m => {
+  const marker = L.circleMarker([m.lat, m.lng], {
+    radius: markerRadius(m.total),
+    fillColor: totalColor(m.total),
+    color: '#fff',
+    weight: 1.5,
+    opacity: 1,
+    fillOpacity: 0.85,
+  });
+
+  // Tooltip de hover
+  marker.bindTooltip(m.nome, { permanent: false, direction: 'top', offset: [0, -4], className: '' });
+
+  // Popup de clique
+  const activeServices = SERVICES.filter(s => m.servicos[s.key]);
+  const serviceItems = activeServices.map(s =>
+    `<li class="popup-service-item">
+       <span class="popup-dot" style="background:${s.color}; box-shadow:0 0 5px ${s.color}"></span>
+       ${s.label}
+     </li>`
+  ).join('');
+
+  const missingServices = SERVICES.filter(s => !m.servicos[s.key]);
+  const missingItems = missingServices.map(s =>
+    `<li class="popup-service-item" style="opacity:.35">
+       <span class="popup-dot" style="background:#374151"></span>
+       ${s.label}
+     </li>`
+  ).join('');
+
+  marker.bindPopup(`
+    <div class="popup-name">${m.nome}</div>
+    <div class="popup-total">${m.total} de 8 serviços identificados</div>
+    <ul class="popup-service-list">${serviceItems}${missingItems}</ul>
+  `, { maxWidth: 260, minWidth: 200 });
+
+  marker._data = m;
+  markers.push(marker);
+  marker.addTo(map);
+});
+
+// ── APLICAR FILTRO ───────────────────────────────────────────────────────────
+function applyFilter(serviceKey) {
+  let visible = 0;
+  markers.forEach(mk => {
+    const m = mk._data;
+    const matches = !serviceKey || m.servicos[serviceKey];
+
+    if (matches) {
+      const color = serviceKey
+        ? SERVICES.find(s => s.key === serviceKey).color
+        : totalColor(m.total);
+      mk.setStyle({
+        fillColor: color,
+        fillOpacity: 0.85,
+        color: '#fff',
+        weight: 1.5,
+        radius: markerRadius(m.total),
+      });
+      visible++;
+    } else {
+      mk.setStyle({
+        fillColor: '#cbd5e1',
+        fillOpacity: 0.25,
+        color: '#ccc',
+        weight: 1,
+        radius: 4,
+      });
+    }
+  });
+
+  // Atualiza contador e legenda
+  document.getElementById('count-display').textContent = visible;
+  if (serviceKey) {
+    const svc = SERVICES.find(s => s.key === serviceKey);
+    document.getElementById('filter-label').innerHTML =
+      `com <strong style="color:${svc.color}">${svc.label}</strong>`;
+  } else {
+    document.getElementById('filter-label').textContent =
+      'com ao menos 1 serviço identificado';
+  }
+
+  // Atualiza escala de cores visível apenas sem filtro
+  document.getElementById('scale-legend').style.opacity = serviceKey ? '0.35' : '1';
+}
+
+// ── SIDEBAR: FILTROS ─────────────────────────────────────────────────────────
+const filtersEl = document.getElementById('filters');
+
+SERVICES.forEach(s => {
+  const count = DATA.municipios.filter(m => m.servicos[s.key]).length;
+
+  const chip = document.createElement('div');
+  chip.className = 'filter-chip';
+  chip.style.setProperty('--chip-color', s.color);
+  chip.innerHTML = `
+    <span class="chip-dot"></span>
+    <span class="chip-label">${s.label}</span>
+    <span class="chip-count">${count}</span>
+  `;
+
+  chip.addEventListener('click', () => {
+    const isActive = activeFilter === s.key;
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    if (isActive) {
+      activeFilter = null;
+      applyFilter(null);
+    } else {
+      activeFilter = s.key;
+      chip.classList.add('active');
+      applyFilter(s.key);
+    }
+  });
+
+  filtersEl.appendChild(chip);
+});
+
+document.getElementById('reset-btn').addEventListener('click', () => {
+  activeFilter = null;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  applyFilter(null);
+});
+
+// ── SIDEBAR: ESCALA ──────────────────────────────────────────────────────────
+const scaleLegendEl = document.getElementById('scale-legend');
+for (let i = 1; i <= 6; i++) {
+  const r = markerRadius(i);
+  const row = document.createElement('div');
+  row.className = 'scale-row';
+  row.innerHTML = `
+    <span class="scale-circle" style="
+      width:${r * 2}px;
+      height:${r * 2}px;
+      background:${totalColor(i)};
+    "></span>
+    <span class="scale-text">${i} serviço${i > 1 ? 's' : ''}</span>
+  `;
+  scaleLegendEl.appendChild(row);
+}
+
+// ── TOGGLE SIDEBAR ───────────────────────────────────────────────────────────
+const sidebar = document.getElementById('sidebar');
+const toggleBtn = document.getElementById('toggle-sidebar');
+const toggleIcon = document.getElementById('toggle-icon');
+let sidebarOpen = true;
+
+toggleBtn.addEventListener('click', () => {
+  sidebarOpen = !sidebarOpen;
+  sidebar.classList.toggle('collapsed', !sidebarOpen);
+  toggleIcon.textContent = sidebarOpen ? '◀' : '▶';
+  // re-renderiza mapa após transição
+  setTimeout(() => map.invalidateSize(), 260);
+});
+</script>
+</body>
+</html>
