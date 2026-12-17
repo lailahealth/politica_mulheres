@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equipamentos — Políticas para as Mulheres MG</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f1f5f9;color:#1e293b}
+header{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.1);padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.icon{background:#7c3aed;color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:1.2rem}
+.brand h1{font-size:1rem}.brand small{color:#64748b;font-size:.75rem}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{padding:6px 12px;border-radius:999px;font-size:.85rem;text-decoration:none;color:#5b21b6;background:#ede9fe}
+nav a.active{background:#7c3aed;color:#fff}
+main{max-width:960px;margin:0 auto;padding:20px}
+h2{font-size:1.4rem;color:#4c1d95}
+.desc{color:#64748b;font-size:.9rem;margin:4px 0 14px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+input[type=search]{flex:1;min-width:220px;padding:10px 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:1rem}
+input[type=search]:focus{outline:2px solid #a78bfa;border-color:#a78bfa}
+label{font-size:.85rem;color:#475569;display:flex;gap:6px;align-items:center}
+#count{font-size:.85rem;color:#64748b;margin:8px 0 14px}
+.card{background:#fff;border-radius:10px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card h3{font-size:1.05rem;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card h3 a{font-size:.75rem;font-weight:400;color:#7c3aed}
+ul{list-style:none;margin-top:8px}
+li{padding:6px 0;border-top:1px solid #f1f5f9;font-size:.9rem;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+li .t{color:#334155;flex:1;min-width:180px}
+li a.proof{color:#fff;background:#7c3aed;padding:4px 10px;border-radius:6px;text-decoration:none;font-size:.8rem;white-space:nowrap}
+li a.proof:hover{background:#5b21b6}
+.pending{color:#b45309;background:#fef3c7;padding:4px 10px;border-radius:6px;font-size:.8rem;margin-top:8px;display:inline-block}
+.empty{text-align:center;color:#64748b;padding:40px}
+footer{text-align:center;font-size:.75rem;color:#94a3b8;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="mapa.html"><div class="icon">♀</div><div><h1>Políticas para as Mulheres — MG</h1><small>← Voltar ao mapa</small></div></a>
+  <nav id="nav"></nav>
+</header>
+<main>
+  <h2 id="titulo">Carregando…</h2>
+  <p class="desc" id="desc"></p>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Pesquisar município…" autocomplete="off" aria-label="Pesquisar município">
+    <label><input type="checkbox" id="soCom"> só com link</label>
+  </div>
+  <div id="count"></div>
+  <div id="lista"></div>
+</main>
+<footer>Links vindos do levantamento nos sites oficiais. Encontrou um erro? Envio de correções em breve.</footer>
+<script src="dados.js"></script>
+<script>
+const TIPOS = {
+  opm:          {nome:'OPM', longo:'Organismos de Políticas para as Mulheres', desc:'Secretarias, coordenadorias e outros órgãos municipais responsáveis pelas políticas para as mulheres.'},
+  fundo:        {nome:'Fundos', longo:'Fundos e recursos', desc:'Fundos municipais e recursos orçamentários destinados às políticas para as mulheres.'},
+  conselho:     {nome:'Conselhos', longo:'Conselhos Municipais', desc:'Conselhos municipais dos direitos da mulher.'},
+  procuradoria: {nome:'Procuradorias', longo:'Procuradorias da Mulher', desc:'Procuradorias da Mulher nas Câmaras Municipais.'},
+};
+const params = new URLSearchParams(location.search);
+const tipo = (params.get('tipo') || 'opm').toLowerCase();
+const T = TIPOS[tipo] || TIPOS.opm;
+const key = TIPOS[tipo] ? tipo : 'opm';
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const href = u => /^https?:\/\//i.test(u) ? esc(u) : '#';
+const pageOf = k => 'equipamento.html?tipo=' + k;
+
+document.title = T.longo + ' — Políticas para as Mulheres MG';
+document.getElementById('desc').textContent = T.desc;
+document.getElementById('nav').innerHTML = Object.entries(TIPOS).map(([k,v]) =>
+  `<a href="${pageOf(k)}" class="${k===key?'active':''}">${v.nome}</a>`).join('') + '<a href="mapa.html">Mapa</a>';
+
+const host = u => { try { return new URL(u).hostname.replace(/^www\./,''); } catch { return ''; } };
+const label = f => (!f.titulo || /^Comprovação de /.test(f.titulo)) ? (host(f.url) || T.nome) : f.titulo;
+let rows = [];
+const qEl = document.getElementById('q'), soCom = document.getElementById('soCom');
+
+function render() {
+  const q = norm(qEl.value.trim());
+  const list = rows.filter(r => norm(r.nome).includes(q) && (!soCom.checked || r.fontes.length));
+  document.getElementById('count').textContent = list.length + ' de ' + rows.length + ' municípios';
+  document.getElementById('lista').innerHTML = list.length ? list.map(r => `
+    <div class="card"><h3>${esc(r.nome)}</h3>
+    ${r.fontes.length ? '<ul>' + r.fontes.map(f => `<li><span class="t">${esc(label(f))}</span>
+      <a class="proof" href="${href(f.url)}" target="_blank" rel="noopener noreferrer">Ver comprovação ↗</a></li>`).join('') + '</ul>'
+      : '<span class="pending">Link de comprovação ainda não verificado</span>'}
+    </div>`).join('') : '<div class="empty">Nenhum município encontrado.</div>';
+}
+
+try {
+  rows = DADOS.municipios.filter(m => m.servicos[key])
+    .map(m => ({nome:m.nome, fontes:(m.fontes && m.fontes[key]) || []}))
+    .sort((a,b) => a.nome.localeCompare(b.nome,'pt-BR'));
+  document.getElementById('titulo').textContent = `${T.longo} (${rows.length})`;
+  qEl.value = params.get('q') || '';
+  render();
+} catch (e) { document.getElementById('titulo').textContent = 'Erro ao carregar os dados.'; }
+qEl.addEventListener('input', render); soCom.addEventListener('change', render);
+</script>
+</body>
+</html>
