@@ -91,6 +91,22 @@
       "total": 6
     },
     {
+      "nome": "Araporã",
+      "lat": -18.4344,
+      "lng": -49.1844,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": false,
+        "plano": true,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
       "nome": "Araxá",
       "lat": -19.5928,
       "lng": -46.9439,
@@ -233,6 +249,38 @@
         "deam": true
       },
       "total": 8
+    },
+    {
+      "nome": "Betim",
+      "lat": -19.9678,
+      "lng": -44.1983,
+      "servicos": {
+        "opm": true,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": true,
+        "cram": true,
+        "casa_apoio": true,
+        "deam": true
+      },
+      "total": 6
+    },
+    {
+      "nome": "Bicas",
+      "lat": -21.7222,
+      "lng": -43.0556,
+      "servicos": {
+        "opm": false,
+        "fundo": true,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 2
     },
     {
       "nome": "Boa Esperança",
@@ -443,6 +491,22 @@
       "total": 3
     },
     {
+      "nome": "Campo do Meio",
+      "lat": -21.1128,
+      "lng": -45.8267,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
       "nome": "Campo Florido",
       "lat": -19.7739,
       "lng": -48.5703,
@@ -459,6 +523,22 @@
       "total": 4
     },
     {
+      "nome": "Canaã",
+      "lat": -20.6989,
+      "lng": -42.6244,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": false,
+        "plano": true,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
       "nome": "Capitão Enéas",
       "lat": -16.3122,
       "lng": -43.7208,
@@ -468,6 +548,22 @@
         "conselho": false,
         "plano": false,
         "procuradoria": true,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
+      "nome": "Carandaí",
+      "lat": -20.9544,
+      "lng": -43.8083,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": false,
+        "plano": true,
+        "procuradoria": false,
         "cram": false,
         "casa_apoio": false,
         "deam": false
@@ -564,6 +660,22 @@
         "conselho": false,
         "plano": false,
         "procuradoria": true,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
+      "nome": "Caxambu",
+      "lat": -21.9786,
+      "lng": -44.9344,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
         "cram": false,
         "casa_apoio": false,
         "deam": false
@@ -779,6 +891,22 @@
       "total": 2
     },
     {
+      "nome": "Ewbank da Câmara",
+      "lat": -21.5047,
+      "lng": -43.5139,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": false,
+        "plano": false,
+        "procuradoria": true,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
       "nome": "Extrema",
       "lat": -22.8558,
       "lng": -46.3189,
@@ -841,6 +969,38 @@
         "deam": false
       },
       "total": 3
+    },
+    {
+      "nome": "Governador Valadares",
+      "lat": -18.8511,
+      "lng": -41.9494,
+      "servicos": {
+        "opm": true,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": true,
+        "deam": false
+      },
+      "total": 3
+    },
+    {
+      "nome": "Grão Mogol",
+      "lat": -16.5667,
+      "lng": -42.8978,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": false,
+        "plano": false,
+        "procuradoria": true,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
     },
     {
       "nome": "Guanhães",
