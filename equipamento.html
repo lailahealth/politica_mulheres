@@ -59,7 +59,7 @@ footer{text-align:center;font-size:.75rem;color:#94a3b8;padding:0 16px 24px}
   <div id="vazio" hidden>Nenhum município encontrado.</div>
 </main>
 <footer><b>Direto</b>: link em site oficial (prefeitura, câmara, legislação). <b>Indireto</b>: notícia, rede social ou documento que só cita o equipamento. Para OPM a classificação foi revisada à mão; nos demais tipos é automática.</footer>
-<script src="dados.js"></script>
+<script src="dados.js?v=1797533573"></script>
 <script>
 const TIPOS = {
   opm:          {nome:'OPM',           longo:'OPMs em Minas Gerais: fontes',                  sing:'OPM'},
@@ -81,7 +81,8 @@ document.getElementById('nav').innerHTML = Object.entries(TIPOS).map(([k,v]) =>
   `<a href="equipamento.html?tipo=${k}" class="${k===key?'active':''}">${v.nome}</a>`).join('') + '<a href="mapa.html">Mapa</a>';
 
 const rows = DADOS.municipios.filter(m => m.servicos[key]).map(m => {
-  const f = (m.fontes && m.fontes[key]) || {fonte:'sem_url', nota:'', links:[]};
+  let f = (m.fontes && m.fontes[key]) || {fonte:'sem_url', nota:'', links:[]};
+  if (Array.isArray(f)) f = {fonte: f.length ? 'direto' : 'sem_url', nota:'', links:f};  // formato antigo do dados.js em cache
   const links = (f.links||[]).filter(l => okUrl(l.url));
   return {nome:m.nome, fonte: links.length ? f.fonte : 'sem_url', nota: f.nota||'', links};
 }).sort((a,b) => a.nome.localeCompare(b.nome,'pt-BR'));

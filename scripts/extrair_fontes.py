@@ -173,6 +173,11 @@ def nota_de(blk):
 def gerar_dados_js(data):
     """dados.js: mesmos dados do JSON como script (funciona abrindo o HTML direto, sem fetch)."""
     slim = {'municipios': [{'nome': m['nome'], 'servicos': m['servicos'], 'fontes': m.get('fontes', {})} for m in data['municipios']]}
+    # cache-bust: o navegador/GitHub Pages guardam dados.js por ~10 min
+    import time
+    eq = os.path.join(ROOT, 'equipamento.html')
+    html = open(eq, encoding='utf-8').read()
+    open(eq, 'w', encoding='utf-8').write(re.sub(r'dados\.js\?v=\d+', 'dados.js?v=%d' % time.time(), html))
     with open(os.path.join(ROOT, 'dados.js'), 'w', encoding='utf-8') as fh:
         fh.write('// Gerado por scripts/extrair_fontes.py a partir de municipios_mg.json — não editar à mão.\nwindow.DADOS = ' + json.dumps(slim, ensure_ascii=False) + ';\n')
 
