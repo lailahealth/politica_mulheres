@@ -11,6 +11,22 @@
   },
   "municipios": [
     {
+      "nome": "Além Paraíba",
+      "lat": -21.8804,
+      "lng": -42.7093,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": true
+      },
+      "total": 2
+    },
+    {
       "nome": "Alfenas",
       "lat": -21.4286,
       "lng": -45.9486,
@@ -41,22 +57,6 @@
         "deam": true
       },
       "total": 4
-    },
-    {
-      "nome": "Além Paraíba",
-      "lat": -21.8804,
-      "lng": -42.7093,
-      "servicos": {
-        "opm": false,
-        "fundo": false,
-        "conselho": true,
-        "plano": false,
-        "procuradoria": false,
-        "cram": false,
-        "casa_apoio": false,
-        "deam": true
-      },
-      "total": 2
     },
     {
       "nome": "Andradas",
@@ -187,22 +187,6 @@
       "total": 1
     },
     {
-      "nome": "Barbacena",
-      "lat": -21.2267,
-      "lng": -43.7736,
-      "servicos": {
-        "opm": false,
-        "fundo": false,
-        "conselho": true,
-        "plano": false,
-        "procuradoria": false,
-        "cram": true,
-        "casa_apoio": true,
-        "deam": true
-      },
-      "total": 4
-    },
-    {
       "nome": "Barão de Cocais",
       "lat": -19.9425,
       "lng": -43.4875,
@@ -217,6 +201,22 @@
         "deam": false
       },
       "total": 1
+    },
+    {
+      "nome": "Barbacena",
+      "lat": -21.2267,
+      "lng": -43.7736,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": true,
+        "casa_apoio": true,
+        "deam": true
+      },
+      "total": 4
     },
     {
       "nome": "Belo Horizonte",
@@ -555,6 +555,22 @@
       "total": 3
     },
     {
+      "nome": "Cássia",
+      "lat": -20.5822,
+      "lng": -46.9186,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": false,
+        "plano": false,
+        "procuradoria": true,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
       "nome": "Centralina",
       "lat": -18.5842,
       "lng": -49.1986,
@@ -713,22 +729,6 @@
         "deam": false
       },
       "total": 3
-    },
-    {
-      "nome": "Cássia",
-      "lat": -20.5822,
-      "lng": -46.9186,
-      "servicos": {
-        "opm": false,
-        "fundo": false,
-        "conselho": false,
-        "plano": false,
-        "procuradoria": true,
-        "cram": false,
-        "casa_apoio": false,
-        "deam": false
-      },
-      "total": 1
     },
     {
       "nome": "Diamantina",
@@ -896,7 +896,7 @@
       "lng": -44.0578,
       "servicos": {
         "opm": false,
-        "fundo": true,
+        "fundo": false,
         "conselho": true,
         "plano": false,
         "procuradoria": true,
@@ -904,7 +904,7 @@
         "casa_apoio": true,
         "deam": true
       },
-      "total": 5
+      "total": 4
     },
     {
       "nome": "Igaratinga",
@@ -930,13 +930,13 @@
         "opm": true,
         "fundo": false,
         "conselho": true,
-        "plano": true,
+        "plano": false,
         "procuradoria": true,
-        "cram": true,
+        "cram": false,
         "casa_apoio": false,
         "deam": true
       },
-      "total": 6
+      "total": 4
     },
     {
       "nome": "Iraí de Minas",
@@ -947,8 +947,8 @@
         "fundo": false,
         "conselho": false,
         "plano": false,
-        "procuradoria": false,
-        "cram": true,
+        "procuradoria": true,
+        "cram": false,
         "casa_apoio": false,
         "deam": false
       },
@@ -980,11 +980,11 @@
         "conselho": true,
         "plano": false,
         "procuradoria": false,
-        "cram": true,
+        "cram": false,
         "casa_apoio": false,
         "deam": false
       },
-      "total": 2
+      "total": 1
     },
     {
       "nome": "Itaguara",
@@ -1026,13 +1026,13 @@
         "opm": false,
         "fundo": false,
         "conselho": true,
-        "plano": false,
+        "plano": true,
         "procuradoria": true,
         "cram": false,
         "casa_apoio": false,
         "deam": false
       },
-      "total": 2
+      "total": 3
     },
     {
       "nome": "Itapagipe",
@@ -1131,6 +1131,22 @@
       "total": 5
     },
     {
+      "nome": "Iturama",
+      "lat": -19.7276,
+      "lng": -50.1966,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
       "nome": "Jaboticatubas",
       "lat": -19.5128,
       "lng": -43.745,
@@ -1163,20 +1179,20 @@
       "total": 1
     },
     {
-      "nome": "Jesuânia",
-      "lat": -21.94,
-      "lng": -45.3183,
+      "nome": "João Monlevade",
+      "lat": -19.8122,
+      "lng": -43.1747,
       "servicos": {
         "opm": false,
         "fundo": false,
-        "conselho": false,
+        "conselho": true,
         "plano": false,
-        "procuradoria": false,
-        "cram": true,
+        "procuradoria": true,
+        "cram": false,
         "casa_apoio": false,
         "deam": false
       },
-      "total": 1
+      "total": 2
     },
     {
       "nome": "Joaquim Felício",
@@ -1195,22 +1211,6 @@
       "total": 1
     },
     {
-      "nome": "João Monlevade",
-      "lat": -19.8122,
-      "lng": -43.1747,
-      "servicos": {
-        "opm": true,
-        "fundo": false,
-        "conselho": true,
-        "plano": false,
-        "procuradoria": true,
-        "cram": false,
-        "casa_apoio": false,
-        "deam": false
-      },
-      "total": 3
-    },
-    {
       "nome": "Juiz de Fora",
       "lat": -21.7642,
       "lng": -43.3503,
@@ -1219,28 +1219,12 @@
         "fundo": false,
         "conselho": true,
         "plano": false,
-        "procuradoria": true,
+        "procuradoria": false,
         "cram": true,
         "casa_apoio": true,
         "deam": true
       },
-      "total": 6
-    },
-    {
-      "nome": "Lagamar",
-      "lat": -18.1606,
-      "lng": -46.6231,
-      "servicos": {
-        "opm": false,
-        "fundo": false,
-        "conselho": true,
-        "plano": false,
-        "procuradoria": false,
-        "cram": false,
-        "casa_apoio": false,
-        "deam": false
-      },
-      "total": 1
+      "total": 5
     },
     {
       "nome": "Lagoa Santa",
@@ -1254,16 +1238,16 @@
         "procuradoria": true,
         "cram": true,
         "casa_apoio": false,
-        "deam": false
+        "deam": true
       },
-      "total": 4
+      "total": 5
     },
     {
       "nome": "Lamim",
       "lat": -20.7003,
       "lng": -43.6175,
       "servicos": {
-        "opm": true,
+        "opm": false,
         "fundo": false,
         "conselho": false,
         "plano": false,
@@ -1272,7 +1256,7 @@
         "casa_apoio": false,
         "deam": false
       },
-      "total": 2
+      "total": 1
     },
     {
       "nome": "Lavras",
@@ -1285,6 +1269,22 @@
         "plano": false,
         "procuradoria": false,
         "cram": true,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 2
+    },
+    {
+      "nome": "Manga",
+      "lat": -14.7529,
+      "lng": -43.9391,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": true,
+        "cram": false,
         "casa_apoio": false,
         "deam": false
       },
@@ -1345,14 +1345,30 @@
       "servicos": {
         "opm": false,
         "fundo": true,
-        "conselho": false,
+        "conselho": true,
         "plano": false,
-        "procuradoria": false,
+        "procuradoria": true,
         "cram": false,
         "casa_apoio": true,
         "deam": true
       },
-      "total": 3
+      "total": 5
+    },
+    {
+      "nome": "Mário Campos",
+      "lat": -20.0582,
+      "lng": -44.1883,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
     },
     {
       "nome": "Materlândia",
@@ -1419,22 +1435,6 @@
       "total": 2
     },
     {
-      "nome": "Monte Azul",
-      "lat": -15.1572,
-      "lng": -42.8742,
-      "servicos": {
-        "opm": false,
-        "fundo": false,
-        "conselho": false,
-        "plano": false,
-        "procuradoria": false,
-        "cram": false,
-        "casa_apoio": true,
-        "deam": false
-      },
-      "total": 1
-    },
-    {
       "nome": "Monte Carmelo",
       "lat": -18.7272,
       "lng": -47.5011,
@@ -1443,9 +1443,9 @@
         "fundo": false,
         "conselho": true,
         "plano": false,
-        "procuradoria": true,
+        "procuradoria": false,
         "cram": false,
-        "casa_apoio": false,
+        "casa_apoio": true,
         "deam": false
       },
       "total": 3
@@ -1477,10 +1477,10 @@
         "plano": false,
         "procuradoria": true,
         "cram": true,
-        "casa_apoio": true,
+        "casa_apoio": false,
         "deam": true
       },
-      "total": 6
+      "total": 5
     },
     {
       "nome": "Muriaé",
@@ -1492,11 +1492,11 @@
         "conselho": true,
         "plano": false,
         "procuradoria": true,
-        "cram": true,
-        "casa_apoio": true,
+        "cram": false,
+        "casa_apoio": false,
         "deam": true
       },
-      "total": 6
+      "total": 4
     },
     {
       "nome": "Muzambinho",
@@ -1556,11 +1556,11 @@
         "conselho": true,
         "plano": false,
         "procuradoria": true,
-        "cram": false,
+        "cram": true,
         "casa_apoio": false,
         "deam": true
       },
-      "total": 5
+      "total": 6
     },
     {
       "nome": "Nova Porteirinha",
@@ -1587,28 +1587,12 @@
         "fundo": false,
         "conselho": true,
         "plano": false,
-        "procuradoria": false,
-        "cram": false,
+        "procuradoria": true,
+        "cram": true,
         "casa_apoio": false,
         "deam": true
       },
-      "total": 2
-    },
-    {
-      "nome": "Novo Oriente de Minas",
-      "lat": -18.155,
-      "lng": -41.2819,
-      "servicos": {
-        "opm": false,
-        "fundo": false,
-        "conselho": false,
-        "plano": false,
-        "procuradoria": true,
-        "cram": false,
-        "casa_apoio": false,
-        "deam": false
-      },
-      "total": 1
+      "total": 4
     },
     {
       "nome": "Oliveira",
@@ -1659,6 +1643,22 @@
       "total": 2
     },
     {
+      "nome": "Pará de Minas",
+      "lat": -19.8614,
+      "lng": -44.6053,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": true,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 2
+    },
+    {
       "nome": "Paracatu",
       "lat": -17.2225,
       "lng": -46.8706,
@@ -1673,38 +1673,6 @@
         "deam": true
       },
       "total": 4
-    },
-    {
-      "nome": "Pará de Minas",
-      "lat": -19.8614,
-      "lng": -44.6053,
-      "servicos": {
-        "opm": false,
-        "fundo": false,
-        "conselho": false,
-        "plano": false,
-        "procuradoria": true,
-        "cram": false,
-        "casa_apoio": false,
-        "deam": false
-      },
-      "total": 1
-    },
-    {
-      "nome": "Passa Quatro",
-      "lat": -22.3844,
-      "lng": -45.1728,
-      "servicos": {
-        "opm": false,
-        "fundo": false,
-        "conselho": false,
-        "plano": false,
-        "procuradoria": false,
-        "cram": true,
-        "casa_apoio": false,
-        "deam": false
-      },
-      "total": 1
     },
     {
       "nome": "Passos",
@@ -1803,20 +1771,20 @@
       "total": 2
     },
     {
-      "nome": "Pedro Leopoldo",
-      "lat": -19.6178,
-      "lng": -44.0447,
+      "nome": "Piranguinho",
+      "lat": -22.395,
+      "lng": -45.5324,
       "servicos": {
         "opm": false,
-        "fundo": false,
-        "conselho": false,
+        "fundo": true,
+        "conselho": true,
         "plano": false,
-        "procuradoria": true,
+        "procuradoria": false,
         "cram": false,
-        "casa_apoio": false,
+        "casa_apoio": true,
         "deam": false
       },
-      "total": 1
+      "total": 3
     },
     {
       "nome": "Pirapora",
@@ -1851,20 +1819,20 @@
       "total": 1
     },
     {
-      "nome": "Pouso Alegre",
-      "lat": -22.2297,
-      "lng": -45.9344,
+      "nome": "Piumhi",
+      "lat": -20.4762,
+      "lng": -45.9589,
       "servicos": {
         "opm": false,
-        "fundo": true,
+        "fundo": false,
         "conselho": true,
-        "plano": true,
+        "plano": false,
         "procuradoria": true,
-        "cram": true,
+        "cram": false,
         "casa_apoio": false,
         "deam": false
       },
-      "total": 5
+      "total": 2
     },
     {
       "nome": "Poços de Caldas",
@@ -1883,20 +1851,36 @@
       "total": 5
     },
     {
+      "nome": "Pouso Alegre",
+      "lat": -22.2297,
+      "lng": -45.9344,
+      "servicos": {
+        "opm": false,
+        "fundo": true,
+        "conselho": true,
+        "plano": true,
+        "procuradoria": true,
+        "cram": true,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 5
+    },
+    {
       "nome": "Queluzito",
       "lat": -20.9394,
       "lng": -43.9628,
       "servicos": {
-        "opm": true,
+        "opm": false,
         "fundo": false,
         "conselho": true,
         "plano": false,
-        "procuradoria": true,
+        "procuradoria": false,
         "cram": false,
         "casa_apoio": false,
         "deam": false
       },
-      "total": 3
+      "total": 1
     },
     {
       "nome": "Resende Costa",
@@ -1915,22 +1899,6 @@
       "total": 1
     },
     {
-      "nome": "Ribeirão Vermelho",
-      "lat": -21.1919,
-      "lng": -44.9186,
-      "servicos": {
-        "opm": false,
-        "fundo": false,
-        "conselho": true,
-        "plano": false,
-        "procuradoria": false,
-        "cram": true,
-        "casa_apoio": false,
-        "deam": false
-      },
-      "total": 2
-    },
-    {
       "nome": "Ribeirão das Neves",
       "lat": -19.7647,
       "lng": -44.0825,
@@ -1947,9 +1915,9 @@
       "total": 2
     },
     {
-      "nome": "Rio Acima",
-      "lat": -20.0878,
-      "lng": -43.795,
+      "nome": "Ribeirão Vermelho",
+      "lat": -21.1919,
+      "lng": -44.9186,
       "servicos": {
         "opm": false,
         "fundo": false,
@@ -2079,7 +2047,7 @@
       "lat": -19.7714,
       "lng": -43.8553,
       "servicos": {
-        "opm": true,
+        "opm": false,
         "fundo": false,
         "conselho": true,
         "plano": false,
@@ -2088,7 +2056,7 @@
         "casa_apoio": true,
         "deam": true
       },
-      "total": 6
+      "total": 5
     },
     {
       "nome": "Santa Rita de Caldas",
@@ -2171,6 +2139,22 @@
       "total": 1
     },
     {
+      "nome": "Santo Antônio do Itambé",
+      "lat": -18.4609,
+      "lng": -43.3006,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
       "nome": "Santo Antônio do Jacinto",
       "lat": -15.9661,
       "lng": -40.1758,
@@ -2187,6 +2171,326 @@
       "total": 1
     },
     {
+      "nome": "Santo Hipólito",
+      "lat": -18.2968,
+      "lng": -44.2229,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
+      "nome": "Santos Dumont",
+      "lat": -21.4634,
+      "lng": -43.5499,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": false,
+        "plano": false,
+        "procuradoria": true,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
+      "nome": "São Francisco de Paula",
+      "lat": -20.7036,
+      "lng": -44.9838,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": false,
+        "plano": false,
+        "procuradoria": true,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
+      "nome": "São Gonçalo do Rio Preto",
+      "lat": -18.0025,
+      "lng": -43.3854,
+      "servicos": {
+        "opm": true,
+        "fundo": true,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 3
+    },
+    {
+      "nome": "São Gotardo",
+      "lat": -19.3087,
+      "lng": -46.0465,
+      "servicos": {
+        "opm": false,
+        "fundo": true,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 2
+    },
+    {
+      "nome": "São João da Ponte",
+      "lat": -15.9271,
+      "lng": -44.0096,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
+      "nome": "São João del Rei",
+      "lat": -21.1311,
+      "lng": -44.2526,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": true,
+        "deam": true
+      },
+      "total": 3
+    },
+    {
+      "nome": "São João do Manhuaçu",
+      "lat": -20.3933,
+      "lng": -42.1533,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
+      "nome": "São João do Oriente",
+      "lat": -19.3384,
+      "lng": -42.1575,
+      "servicos": {
+        "opm": true,
+        "fundo": true,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 3
+    },
+    {
+      "nome": "São João Evangelista",
+      "lat": -18.548,
+      "lng": -42.7655,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": true
+      },
+      "total": 2
+    },
+    {
+      "nome": "São João Nepomuceno",
+      "lat": -21.5381,
+      "lng": -43.0069,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": false,
+        "plano": false,
+        "procuradoria": true,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
+      "nome": "São José do Divino",
+      "lat": -18.4793,
+      "lng": -41.3907,
+      "servicos": {
+        "opm": true,
+        "fundo": true,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 3
+    },
+    {
+      "nome": "São Lourenço",
+      "lat": -22.1166,
+      "lng": -45.0506,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": true,
+        "cram": true,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 3
+    },
+    {
+      "nome": "São Miguel do Anta",
+      "lat": -20.7067,
+      "lng": -42.7174,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
+      "nome": "São Sebastião do Paraíso",
+      "lat": -20.9167,
+      "lng": -46.9837,
+      "servicos": {
+        "opm": true,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": true,
+        "cram": true,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 4
+    },
+    {
+      "nome": "São Thomé das Letras",
+      "lat": -21.7218,
+      "lng": -44.9849,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
+      "nome": "São Tiago",
+      "lat": -20.9075,
+      "lng": -44.5098,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
+      "nome": "Sarzedo",
+      "lat": -20.0367,
+      "lng": -44.1446,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": true,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 2
+    },
+    {
+      "nome": "Serrania",
+      "lat": -21.5441,
+      "lng": -46.0417,
+      "servicos": {
+        "opm": false,
+        "fundo": true,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 2
+    },
+    {
+      "nome": "Serro",
+      "lat": -18.5991,
+      "lng": -43.3744,
+      "servicos": {
+        "opm": false,
+        "fundo": true,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 2
+    },
+    {
       "nome": "Sete Lagoas",
       "lat": -19.4631,
       "lng": -44.2461,
@@ -2194,6 +2498,310 @@
         "opm": true,
         "fundo": false,
         "conselho": false,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
+      "nome": "Simonésia",
+      "lat": -20.1341,
+      "lng": -42.0091,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
+      "nome": "Taiobeiras",
+      "lat": -15.8106,
+      "lng": -42.2259,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": true
+      },
+      "total": 2
+    },
+    {
+      "nome": "Teixeiras",
+      "lat": -20.6561,
+      "lng": -42.8564,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
+      "nome": "Tiradentes",
+      "lat": -21.1102,
+      "lng": -44.1744,
+      "servicos": {
+        "opm": false,
+        "fundo": true,
+        "conselho": false,
+        "plano": false,
+        "procuradoria": true,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 2
+    },
+    {
+      "nome": "Três Corações",
+      "lat": -21.6921,
+      "lng": -45.2511,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": true
+      },
+      "total": 2
+    },
+    {
+      "nome": "Três Marias",
+      "lat": -18.2048,
+      "lng": -45.2473,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
+      "nome": "Três Pontas",
+      "lat": -21.3694,
+      "lng": -45.5109,
+      "servicos": {
+        "opm": false,
+        "fundo": true,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": true,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 3
+    },
+    {
+      "nome": "Tupaciguara",
+      "lat": -18.5866,
+      "lng": -48.6985,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": false,
+        "plano": false,
+        "procuradoria": true,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
+      "nome": "Turmalina",
+      "lat": -17.2828,
+      "lng": -42.7285,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": false,
+        "plano": false,
+        "procuradoria": true,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
+      "nome": "Ubá",
+      "lat": -21.1204,
+      "lng": -42.9359,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": true,
+        "cram": false,
+        "casa_apoio": true,
+        "deam": false
+      },
+      "total": 3
+    },
+    {
+      "nome": "Uberaba",
+      "lat": -19.7472,
+      "lng": -47.9381,
+      "servicos": {
+        "opm": true,
+        "fundo": true,
+        "conselho": true,
+        "plano": true,
+        "procuradoria": false,
+        "cram": true,
+        "casa_apoio": true,
+        "deam": true
+      },
+      "total": 7
+    },
+    {
+      "nome": "Uberlândia",
+      "lat": -18.9141,
+      "lng": -48.2749,
+      "servicos": {
+        "opm": true,
+        "fundo": true,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": true,
+        "cram": true,
+        "casa_apoio": true,
+        "deam": true
+      },
+      "total": 7
+    },
+    {
+      "nome": "Unaí",
+      "lat": -16.3592,
+      "lng": -46.9022,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": true
+      },
+      "total": 2
+    },
+    {
+      "nome": "Varginha",
+      "lat": -21.5556,
+      "lng": -45.4364,
+      "servicos": {
+        "opm": false,
+        "fundo": true,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": true
+      },
+      "total": 3
+    },
+    {
+      "nome": "Várzea da Palma",
+      "lat": -17.5944,
+      "lng": -44.7226,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
+      "nome": "Vazante",
+      "lat": -17.9827,
+      "lng": -46.9088,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": false,
+        "plano": false,
+        "procuradoria": true,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
+      "nome": "Vespasiano",
+      "lat": -19.6883,
+      "lng": -43.9239,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": false,
+        "plano": false,
+        "procuradoria": true,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": true
+      },
+      "total": 2
+    },
+    {
+      "nome": "Viçosa",
+      "lat": -20.7559,
+      "lng": -42.8742,
+      "servicos": {
+        "opm": true,
+        "fundo": true,
+        "conselho": true,
+        "plano": false,
+        "procuradoria": true,
+        "cram": true,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 5
+    },
+    {
+      "nome": "Virgem da Lapa",
+      "lat": -16.807,
+      "lng": -42.3431,
+      "servicos": {
+        "opm": false,
+        "fundo": false,
+        "conselho": true,
         "plano": false,
         "procuradoria": false,
         "cram": false,
