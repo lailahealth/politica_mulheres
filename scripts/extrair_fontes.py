@@ -267,11 +267,14 @@ def main():
             f[t] = [x for x in items if not re.match(r'^https?://[^/]+\.(gov|leg|mg)$', x['url']) and not any(o['url'] != x['url'] and o['url'].startswith(x['url']) for o in items)]
     # estrutura final: {fonte, nota, links}; OPM vem da planilha curada (scripts/opm_curado.json)
     curado = json.load(open(os.path.join(ROOT, 'scripts', 'opm_curado.json'), encoding='utf-8'))
+    ajustes = json.load(open(os.path.join(ROOT, 'scripts', 'ajustes_manuais.json'), encoding='utf-8'))
     for m in muns:
         f = fontes[m['nome']]
         for t in list(f):
             f[t] = {'fonte': classificar(f[t]), 'nota': notas.get((m['nome'], t), ''), 'links': f[t]}
         if m['nome'] in curado: f['opm'] = curado[m['nome']]
+        for t, v in ajustes.get(m['nome'], {}).items():
+            if m['servicos'].get(t): f[t] = v
     # relatório
     falt = []
     for m in muns:

@@ -1,0 +1,76 @@
+{
+ "Teixeiras": {
+  "conselho": {
+   "fonte": "direto",
+   "nota": "Conselho Municipal dos Direitos da Mulher (CMDM) instituído por projeto de lei do Executivo aprovado em 17/02/2023 (PDF de análise).",
+   "links": [
+    {
+     "titulo": "Projetos de lei de 2023 (Câmara de Teixeiras)",
+     "url": "https://teixeiras.mg.leg.br/projetos-filtro/?year=2023"
+    }
+   ]
+  }
+ },
+ "Belo Horizonte": {
+  "fundo": {
+   "fonte": "indireto",
+   "nota": "Fundo Municipal dos Direitos da Mulher, instituído pela Lei nº 10.127/2011 (listada na página do Conselho Municipal dos Direitos das Mulheres da PBH). O PDF de análise não encontrou o fundo nos sites oficiais.",
+   "links": [
+    {
+     "titulo": "Página do Conselho (PBH) com a lei do fundo",
+     "url": "https://prefeitura.pbh.gov.br/direitos-humanos/conselhos/mulheres"
+    }
+   ]
+  }
+ },
+ "Barão de Cocais": {
+  "procuradoria": {
+   "fonte": "indireto",
+   "nota": "O PDF só traz a audiência pública da Câmara que recomendou a criação e regulamentação da Procuradoria da Mulher; não há resolução de criação nem página própria. Confirmar se foi criada.",
+   "links": [
+    {
+     "titulo": "Audiência pública que recomenda a criação da Procuradoria (Câmara)",
+     "url": "https://www.cmbaraodecocais.mg.gov.br/detalhe-da-materia/info/audiencia-publica-debate-acoes-para-reforcar-o-enfrentamento-a-violencia-contra-a-mulher"
+    }
+   ]
+  }
+ },
+ "Boa Esperança": {
+  "fundo": {
+   "fonte": "sem_url",
+   "nota": "O PDF de análise só traz OPM, conselho e eventos para o município; não cita fundo. Busca na web não achou a lei. Confirmar se existe.",
+   "links": []
+  }
+ },
+ "Esmeraldas": {
+  "conselho": {
+   "fonte": "sem_url",
+   "nota": "O PDF de análise traz apenas ações do Agosto Lilás; não cita o conselho. Busca na web não achou a lei. Confirmar se existe.",
+   "links": []
+  },
+  "procuradoria": {
+   "fonte": "sem_url",
+   "nota": "O PDF de análise traz apenas ações do Agosto Lilás; não cita a procuradoria. Busca na web não achou resolução. Confirmar se existe.",
+   "links": []
+  }
+ },
+ "Goianá": {
+  "fundo": {
+   "fonte": "sem_url",
+   "nota": "O PDF de análise cita só o conselho (CMDM) e leis de proteção à mulher; não cita fundo. Busca na web não achou a lei. Confirmar se existe.",
+   "links": []
+  },
+  "procuradoria": {
+   "fonte": "sem_url",
+   "nota": "O PDF de análise não cita procuradoria para o município. Busca na web não achou resolução. Confirmar se existe.",
+   "links": []
+  }
+ },
+ "Vespasiano": {
+  "procuradoria": {
+   "fonte": "sem_url",
+   "nota": "O PDF cita postagens do Instagram da Câmara (@camaravespasiano) sobre a criação da Procuradoria da Mulher (28/08/2025), mas o site da Câmara estava inacessível e não há URL nem resolução. Confirmar.",
+   "links": []
+  }
+ }
+}
