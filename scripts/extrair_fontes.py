@@ -136,25 +136,39 @@ def classificar(links):
     return 'indireto'
 
 def nota_de(blk):
-    """Texto descritivo da seção (antes de 'Palavra-chave'/'URL'), sem marcadores."""
+    """Texto descritivo da seção (antes de 'Palavra-chave'/'URL'/'Fonte'), sem cortar frases."""
     out = []
     for k, l in enumerate(blk):
         t = re.sub(r'[\u200b\ufe0f\u20e3●○•■✅❌🔑]', '', l).strip()
-        if '\u27e6' in t or t.lower().startswith(('http', 'palavra', 'url', 'link', 'fonte')):
+        if '\u27e6' in t or re.match(r'^(http|palavra|url|link|fonte|equipamento\s*\()', t, re.I):
             break
         if not t: continue
         if k == 0:
-            t = t.split(':', 1)[1].strip() if ':' in t[:45] else ''
+            m = re.match(r'^[^:]{0,90}:\s*(.*)$', t)
+            t = m.group(1).strip() if m else ''
             if not t: continue
         t = re.sub(r'^(Status|Situação)\s*:\s*', '', t)
-        t = re.sub(r'^(ENCONTRAD[OA]S?|EXISTE|SIM)\b\W*', '', t).strip()
+        t = re.sub(r'^(ENCONTRAD[OA]S?|EXISTE|SIM|Localizado|Presente|Detalhes)\b\W*', '', t).strip()
         t = re.sub(r'^Encontrad[oa]s?\.\s*', '', t).strip()
         if not t or (len(t) <= 12 and t.isupper()): continue
+        # corta marcadores de fonte no meio da linha ("... Fonte:")
+        t = re.split(r'\s+(?:Fontes?|Palavras?-chave)\b.*$', t)[0].strip()
         out.append(t)
-        if sum(map(len, out)) > 260: break
-    txt = ' '.join(out).strip()
-    txt = re.sub(r'^(ENCONTRAD[OA]S?|EXISTE|SIM)\W*', '', txt).strip()
-    return (txt[:240].rsplit(' ', 1)[0] + '…') if len(txt) > 240 else txt
+        if re.search(r'\b(Fontes?|Palavras?-chave)\s*:?\s*$', l.strip()): break
+        if len(out) >= 14: break
+    txt = re.sub(r'\s+', ' ', ' '.join(out)).strip()
+    txt = re.sub(r'\s*(Fontes?|Palavras?-chave)\s*:?$', '', txt).strip()
+    txt = re.sub(r'\s*[—-]\s*ENCONTRAD[OA]S?\b', '', txt)
+    txt = re.sub(r'^(Encontrad[oa]s?\b[.:—\s-]*)?(Equipamento\s*:\s*)?', '', txt, flags=re.I).strip()
+    txt = re.sub(r'[\s→➜➔►▶>]+$', '', txt)
+    if txt: txt = txt[0].upper() + txt[1:]
+    if len(txt) > 520:  # corta só em fim de frase
+        cut = max((m.end() for m in re.finditer(r'[.;!?](?=\s)', txt[:520])), default=0)
+        if cut < 120:
+            m = re.search(r'[.;!?](?=\s|$)', txt[520:900])
+            cut = 520 + m.end() if m else len(txt)
+        txt = txt[:cut].strip()
+    return txt
 
 def gerar_dados_js(data):
     """dados.js: mesmos dados do JSON como script (funciona abrindo o HTML direto, sem fetch)."""
