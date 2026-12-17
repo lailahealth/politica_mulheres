@@ -5,34 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Equipamentos — Políticas para as Mulheres MG</title>
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f1f5f9;color:#1e293b}
+:root{--bg:#fafaf9;--fg:#1c1917;--mut:#78716c;--line:#e7e5e4;--card:#fff;--acc:#0f766e;--brand:#7c3aed}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}
 header{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.1);padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
-.icon{background:#7c3aed;color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:1.2rem}
-.brand h1{font-size:1rem}.brand small{color:#64748b;font-size:.75rem}
+.icon{background:var(--brand);color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:1.2rem}
+.brand h1{font-size:1rem;margin:0}.brand small{color:var(--mut);font-size:.75rem}
 nav{display:flex;flex-wrap:wrap;gap:6px}
 nav a{padding:6px 12px;border-radius:999px;font-size:.85rem;text-decoration:none;color:#5b21b6;background:#ede9fe}
-nav a.active{background:#7c3aed;color:#fff}
-main{max-width:960px;margin:0 auto;padding:20px}
-h2{font-size:1.4rem;color:#4c1d95}
-.desc{color:#64748b;font-size:.9rem;margin:4px 0 14px}
-.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
-input[type=search]{flex:1;min-width:220px;padding:10px 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:1rem}
-input[type=search]:focus{outline:2px solid #a78bfa;border-color:#a78bfa}
-label{font-size:.85rem;color:#475569;display:flex;gap:6px;align-items:center}
-#count{font-size:.85rem;color:#64748b;margin:8px 0 14px}
-.card{background:#fff;border-radius:10px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.card h3{font-size:1.05rem;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.card h3 a{font-size:.75rem;font-weight:400;color:#7c3aed}
-ul{list-style:none;margin-top:8px}
-li{padding:6px 0;border-top:1px solid #f1f5f9;font-size:.9rem;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center}
-li .t{color:#334155;flex:1;min-width:180px}
-li a.proof{color:#fff;background:#7c3aed;padding:4px 10px;border-radius:6px;text-decoration:none;font-size:.8rem;white-space:nowrap}
-li a.proof:hover{background:#5b21b6}
-.pending{color:#b45309;background:#fef3c7;padding:4px 10px;border-radius:6px;font-size:.8rem;margin-top:8px;display:inline-block}
-.empty{text-align:center;color:#64748b;padding:40px}
-footer{text-align:center;font-size:.75rem;color:#94a3b8;padding:20px}
+nav a.active{background:var(--brand);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:28px 16px 60px}
+h2{font-size:24px;margin:0 0 4px}
+p.s{color:var(--mut);margin:0 0 18px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+input{flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
+button{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+tr:last-child td{border-bottom:0}
+td.n{font-weight:600;white-space:nowrap}
+td.l a{display:block;color:var(--acc);word-break:break-word;margin-bottom:4px}
+td.o{color:var(--mut);font-size:13px}
+.b{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.b1{color:var(--acc);border-color:var(--acc)}.b2{color:#1d4ed8;border-color:#1d4ed8}.b3{color:#b45309;border-color:#b45309}
+.none{color:var(--mut)}
+#vazio{padding:30px;text-align:center;color:var(--mut)}
+footer{text-align:center;font-size:.75rem;color:#94a3b8;padding:0 16px 24px}
+@media(max-width:700px){td.o,th:nth-child(4){display:none}td.n{white-space:normal}}
 </style>
 </head>
 <body>
@@ -42,63 +44,75 @@ footer{text-align:center;font-size:.75rem;color:#94a3b8;padding:20px}
 </header>
 <main>
   <h2 id="titulo">Carregando…</h2>
-  <p class="desc" id="desc"></p>
-  <div class="tools">
-    <input type="search" id="q" placeholder="Pesquisar município…" autocomplete="off" aria-label="Pesquisar município">
-    <label><input type="checkbox" id="soCom"> só com link</label>
+  <p class="s" id="resumo"></p>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Buscar município…" aria-label="Buscar município" autocomplete="off">
+    <button data-f="todos" aria-pressed="true">Todos</button>
+    <button data-f="direto" aria-pressed="false">Direto</button>
+    <button data-f="indireto" aria-pressed="false">Indireto</button>
+    <button data-f="sem_url" aria-pressed="false">Sem URL</button>
   </div>
-  <div id="count"></div>
-  <div id="lista"></div>
+  <table>
+    <thead><tr><th>Município</th><th>Fonte</th><th>Links</th><th>Observação</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+  <div id="vazio" hidden>Nenhum município encontrado.</div>
 </main>
-<footer>Links vindos do levantamento nos sites oficiais. Encontrou um erro? Envio de correções em breve.</footer>
+<footer><b>Direto</b>: link em site oficial (prefeitura, câmara, legislação). <b>Indireto</b>: notícia, rede social ou documento que só cita o equipamento. Para OPM a classificação foi revisada à mão; nos demais tipos é automática.</footer>
 <script src="dados.js"></script>
 <script>
 const TIPOS = {
-  opm:          {nome:'OPM', longo:'Organismos de Políticas para as Mulheres', desc:'Secretarias, coordenadorias e outros órgãos municipais responsáveis pelas políticas para as mulheres.'},
-  fundo:        {nome:'Fundos', longo:'Fundos e recursos', desc:'Fundos municipais e recursos orçamentários destinados às políticas para as mulheres.'},
-  conselho:     {nome:'Conselhos', longo:'Conselhos Municipais', desc:'Conselhos municipais dos direitos da mulher.'},
-  procuradoria: {nome:'Procuradorias', longo:'Procuradorias da Mulher', desc:'Procuradorias da Mulher nas Câmaras Municipais.'},
+  opm:          {nome:'OPM',           longo:'OPMs em Minas Gerais: fontes',                  sing:'OPM'},
+  fundo:        {nome:'Fundos',        longo:'Fundos e recursos em Minas Gerais: fontes',     sing:'fundo'},
+  conselho:     {nome:'Conselhos',     longo:'Conselhos municipais em Minas Gerais: fontes',  sing:'conselho'},
+  procuradoria: {nome:'Procuradorias', longo:'Procuradorias da Mulher em Minas Gerais: fontes', sing:'procuradoria'},
 };
+const FONTE = {direto:['Direto','b1'], indireto:['Indireto','b2'], sem_url:['Sem URL','b3']};
 const params = new URLSearchParams(location.search);
-const tipo = (params.get('tipo') || 'opm').toLowerCase();
-const T = TIPOS[tipo] || TIPOS.opm;
-const key = TIPOS[tipo] ? tipo : 'opm';
+const key = TIPOS[(params.get('tipo')||'opm').toLowerCase()] ? (params.get('tipo')||'opm').toLowerCase() : 'opm';
+const T = TIPOS[key];
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const href = u => /^https?:\/\//i.test(u) ? esc(u) : '#';
-const pageOf = k => 'equipamento.html?tipo=' + k;
+const okUrl = u => /^https?:\/\//i.test(u);
 
-document.title = T.longo + ' — Políticas para as Mulheres MG';
-document.getElementById('desc').textContent = T.desc;
+document.title = T.longo;
+document.getElementById('titulo').textContent = T.longo;
 document.getElementById('nav').innerHTML = Object.entries(TIPOS).map(([k,v]) =>
-  `<a href="${pageOf(k)}" class="${k===key?'active':''}">${v.nome}</a>`).join('') + '<a href="mapa.html">Mapa</a>';
+  `<a href="equipamento.html?tipo=${k}" class="${k===key?'active':''}">${v.nome}</a>`).join('') + '<a href="mapa.html">Mapa</a>';
 
-const host = u => { try { return new URL(u).hostname.replace(/^www\./,''); } catch { return ''; } };
-const label = f => (!f.titulo || /^Comprovação de /.test(f.titulo)) ? (host(f.url) || T.nome) : f.titulo;
-let rows = [];
-const qEl = document.getElementById('q'), soCom = document.getElementById('soCom');
+const rows = DADOS.municipios.filter(m => m.servicos[key]).map(m => {
+  const f = (m.fontes && m.fontes[key]) || {fonte:'sem_url', nota:'', links:[]};
+  const links = (f.links||[]).filter(l => okUrl(l.url));
+  return {nome:m.nome, fonte: links.length ? f.fonte : 'sem_url', nota: f.nota||'', links};
+}).sort((a,b) => a.nome.localeCompare(b.nome,'pt-BR'));
 
-function render() {
-  const q = norm(qEl.value.trim());
-  const list = rows.filter(r => norm(r.nome).includes(q) && (!soCom.checked || r.fontes.length));
-  document.getElementById('count').textContent = list.length + ' de ' + rows.length + ' municípios';
-  document.getElementById('lista').innerHTML = list.length ? list.map(r => `
-    <div class="card"><h3>${esc(r.nome)}</h3>
-    ${r.fontes.length ? '<ul>' + r.fontes.map(f => `<li><span class="t">${esc(label(f))}</span>
-      <a class="proof" href="${href(f.url)}" target="_blank" rel="noopener noreferrer">Ver comprovação ↗</a></li>`).join('') + '</ul>'
-      : '<span class="pending">Link de comprovação ainda não verificado</span>'}
-    </div>`).join('') : '<div class="empty">Nenhum município encontrado.</div>';
+const cnt = c => rows.filter(r => r.fonte===c).length;
+document.getElementById('resumo').textContent =
+  `${rows.length} municípios que constam com ${T.sing} no mapa. Fontes: PDFs de análise do projeto. Direto: ${cnt('direto')} · Indireto: ${cnt('indireto')} · Sem URL: ${cnt('sem_url')}.`;
+
+document.getElementById('tb').innerHTML = rows.map(r => {
+  const [lab, cls] = FONTE[r.fonte];
+  const links = r.links.length
+    ? r.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.titulo || new URL(l.url).hostname)}</a>`).join('')
+    : '<span class="none">sem link</span>';
+  return `<tr data-t="${r.fonte}"><td class="n">${esc(r.nome)}</td><td><span class="b ${cls}">${lab}</span></td><td class="l">${links}</td><td class="o">${esc(r.nota)}</td></tr>`;
+}).join('');
+
+let f = 'todos';
+const q = document.getElementById('q'), trs = [...document.querySelectorAll('#tb tr')];
+function ap() {
+  const s = norm(q.value.trim());
+  let n = 0;
+  trs.forEach(tr => { const show = (f==='todos' || tr.dataset.t===f) && norm(tr.cells[0].textContent).includes(s); tr.hidden = !show; if (show) n++; });
+  document.getElementById('vazio').hidden = n > 0;
 }
-
-try {
-  rows = DADOS.municipios.filter(m => m.servicos[key])
-    .map(m => ({nome:m.nome, fontes:(m.fontes && m.fontes[key]) || []}))
-    .sort((a,b) => a.nome.localeCompare(b.nome,'pt-BR'));
-  document.getElementById('titulo').textContent = `${T.longo} (${rows.length})`;
-  qEl.value = params.get('q') || '';
-  render();
-} catch (e) { document.getElementById('titulo').textContent = 'Erro ao carregar os dados.'; }
-qEl.addEventListener('input', render); soCom.addEventListener('change', render);
+q.addEventListener('input', ap);
+document.querySelectorAll('button[data-f]').forEach(b => b.addEventListener('click', () => {
+  f = b.dataset.f;
+  document.querySelectorAll('button[data-f]').forEach(x => x.setAttribute('aria-pressed', x===b));
+  ap();
+}));
+q.value = params.get('q') || ''; ap();
 </script>
 </body>
 </html>

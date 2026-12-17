@@ -118,11 +118,43 @@ def section_of(line):
     if t.startswith(('palavra', 'url', 'valor', 'status', 'link', 'fonte')): return None
     colon = ':' in body[:45]
     # título solto (sem marcador): curto, sem pontuação final e poucas palavras
-    plain = (not line.startswith('        ') and len(body.split()) <= 6 and not body.rstrip().endswith(('.', ',', ';')))
+    plain = (not line.startswith('        ') and len(body.split()) <= 10 and not body.rstrip().endswith(('.', ',', ';')))
     if not (numbered or ((bullet or colon) and body) or plain): return None
     for key, kws in SEC_KEYS:
         if any(t.startswith(k) for k in kws): return key
     return 'outro' if numbered else None
+
+INDIRETO = re.compile(r'instagram|facebook|youtube|tiktok|g1\.globo|globo\.com|jornal|folha|estadao|uol\.com|noticias?\.|guia|radio|tv\.', re.I)
+
+def classificar(links):
+    """direto = link em site oficial (prefeitura, câmara, legislação); indireto = rede social/imprensa."""
+    if not links: return 'sem_url'
+    for l in links:
+        host = re.sub(r'^https?://', '', l['url']).split('/')[0].lower()
+        if not INDIRETO.search(host) and re.search(r'\.gov\.br|\.leg\.br|leis\.org|leismunicipais|legislacaodigital|camara|cm[a-z]+\.mg|\.mg\.|\.org\.br|\.com\.br|\.net', host):
+            return 'direto'
+    return 'indireto'
+
+def nota_de(blk):
+    """Texto descritivo da seção (antes de 'Palavra-chave'/'URL'), sem marcadores."""
+    out = []
+    for k, l in enumerate(blk):
+        t = re.sub(r'[\u200b\ufe0f\u20e3●○•■✅❌🔑]', '', l).strip()
+        if '\u27e6' in t or t.lower().startswith(('http', 'palavra', 'url', 'link', 'fonte')):
+            break
+        if not t: continue
+        if k == 0:
+            t = t.split(':', 1)[1].strip() if ':' in t[:45] else ''
+            if not t: continue
+        t = re.sub(r'^(Status|Situação)\s*:\s*', '', t)
+        t = re.sub(r'^(ENCONTRAD[OA]S?|EXISTE|SIM)\b\W*', '', t).strip()
+        t = re.sub(r'^Encontrad[oa]s?\.\s*', '', t).strip()
+        if not t or (len(t) <= 12 and t.isupper()): continue
+        out.append(t)
+        if sum(map(len, out)) > 260: break
+    txt = ' '.join(out).strip()
+    txt = re.sub(r'^(ENCONTRAD[OA]S?|EXISTE|SIM)\W*', '', txt).strip()
+    return (txt[:240].rsplit(' ', 1)[0] + '…') if len(txt) > 240 else txt
 
 def gerar_dados_js(data):
     """dados.js: mesmos dados do JSON como script (funciona abrindo o HTML direto, sem fetch)."""
@@ -148,6 +180,7 @@ def main():
                     cur = names[n]; break
         segs.setdefault(cur, []).append(l)
     fontes = {m['nome']: {} for m in muns}
+    notas = {}
     for nome, ls in segs.items():
         if nome is None: continue
         sec = None; buf = {t: [] for t in TIPOS}
@@ -163,7 +196,8 @@ def main():
                 if url in seen: continue
                 seen.add(url)
                 items.append({'titulo': (ctx or default or LABEL[t])[:140], 'url': url})
-            if items: fontes[nome][t] = items
+            if items:
+                fontes[nome][t] = items; notas[(nome, t)] = nota_de(blk)
     # Fallback por proximidade: serviço true, sem link e PDF sem título de seção
     KW = {'opm': ('opm', 'organismo de politicas', 'secretaria da mulher', 'secretaria municipal da mulher', 'coordenadoria', 'diretoria de politicas'),
           'fundo': ('fundo',), 'conselho': ('conselho municipal', 'conselho dos direitos', 'cmdm', 'comdim'),
@@ -212,6 +246,13 @@ def main():
     for f in fontes.values():
         for t, items in f.items():
             f[t] = [x for x in items if not re.match(r'^https?://[^/]+\.(gov|leg|mg)$', x['url']) and not any(o['url'] != x['url'] and o['url'].startswith(x['url']) for o in items)]
+    # estrutura final: {fonte, nota, links}; OPM vem da planilha curada (scripts/opm_curado.json)
+    curado = json.load(open(os.path.join(ROOT, 'scripts', 'opm_curado.json'), encoding='utf-8'))
+    for m in muns:
+        f = fontes[m['nome']]
+        for t in list(f):
+            f[t] = {'fonte': classificar(f[t]), 'nota': notas.get((m['nome'], t), ''), 'links': f[t]}
+        if m['nome'] in curado: f['opm'] = curado[m['nome']]
     # relatório
     falt = []
     for m in muns:
