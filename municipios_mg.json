@@ -79,7 +79,7 @@
       "lat": -18.6461,
       "lng": -48.1858,
       "servicos": {
-        "opm": true,
+        "opm": false,
         "fundo": true,
         "conselho": true,
         "plano": false,
@@ -88,7 +88,7 @@
         "casa_apoio": false,
         "deam": true
       },
-      "total": 6
+      "total": 5
     },
     {
       "nome": "Araporã",
@@ -1343,7 +1343,7 @@
       "lat": -19.8122,
       "lng": -43.1747,
       "servicos": {
-        "opm": false,
+        "opm": true,
         "fundo": false,
         "conselho": true,
         "plano": false,
@@ -1352,7 +1352,7 @@
         "casa_apoio": false,
         "deam": false
       },
-      "total": 2
+      "total": 3
     },
     {
       "nome": "Joaquim Felício",
@@ -1407,7 +1407,7 @@
       "lat": -20.7003,
       "lng": -43.6175,
       "servicos": {
-        "opm": false,
+        "opm": true,
         "fundo": false,
         "conselho": false,
         "plano": false,
@@ -1416,7 +1416,7 @@
         "casa_apoio": false,
         "deam": false
       },
-      "total": 1
+      "total": 2
     },
     {
       "nome": "Lavras",
@@ -1647,7 +1647,7 @@
       "lat": -21.1303,
       "lng": -42.3669,
       "servicos": {
-        "opm": false,
+        "opm": true,
         "fundo": true,
         "conselho": true,
         "plano": false,
@@ -1656,7 +1656,7 @@
         "casa_apoio": false,
         "deam": true
       },
-      "total": 4
+      "total": 5
     },
     {
       "nome": "Muzambinho",
@@ -2015,7 +2015,7 @@
       "lat": -22.2297,
       "lng": -45.9344,
       "servicos": {
-        "opm": false,
+        "opm": true,
         "fundo": true,
         "conselho": true,
         "plano": true,
@@ -2024,7 +2024,7 @@
         "casa_apoio": false,
         "deam": false
       },
-      "total": 5
+      "total": 6
     },
     {
       "nome": "Queluzito",
@@ -2203,11 +2203,27 @@
       "total": 1
     },
     {
+      "nome": "Santa Cruz do Escalvado",
+      "lat": -20.2447,
+      "lng": -42.8139,
+      "servicos": {
+        "opm": true,
+        "fundo": false,
+        "conselho": false,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
       "nome": "Santa Luzia",
       "lat": -19.7714,
       "lng": -43.8553,
       "servicos": {
-        "opm": false,
+        "opm": true,
         "fundo": false,
         "conselho": true,
         "plano": false,
@@ -2216,7 +2232,7 @@
         "casa_apoio": true,
         "deam": true
       },
-      "total": 5
+      "total": 6
     },
     {
       "nome": "Santa Rita de Caldas",
@@ -2715,11 +2731,27 @@
       "total": 1
     },
     {
+      "nome": "Teófilo Otoni",
+      "lat": -17.8594,
+      "lng": -41.5081,
+      "servicos": {
+        "opm": true,
+        "fundo": false,
+        "conselho": false,
+        "plano": false,
+        "procuradoria": false,
+        "cram": false,
+        "casa_apoio": false,
+        "deam": false
+      },
+      "total": 1
+    },
+    {
       "nome": "Tiradentes",
       "lat": -21.1102,
       "lng": -44.1744,
       "servicos": {
-        "opm": false,
+        "opm": true,
         "fundo": true,
         "conselho": false,
         "plano": false,
@@ -2728,7 +2760,7 @@
         "casa_apoio": false,
         "deam": false
       },
-      "total": 2
+      "total": 3
     },
     {
       "nome": "Três Corações",
@@ -2815,7 +2847,7 @@
       "lat": -21.1204,
       "lng": -42.9359,
       "servicos": {
-        "opm": false,
+        "opm": true,
         "fundo": false,
         "conselho": true,
         "plano": false,
@@ -2824,7 +2856,7 @@
         "casa_apoio": true,
         "deam": false
       },
-      "total": 3
+      "total": 4
     },
     {
       "nome": "Uberaba",
